@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="QADAM: a student travel guide exploring Kazakhstan, its landscapes and thoughtful travel.">
+<title>Destinations | QADAM</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="js/common.js" defer>
+</script>
+<script src="js/data.js" defer>
+</script>
+<script src="js/destinations.js" defer>
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+<div class="shell nav-wrap">
+<a class="brand" href="index.html" aria-label="Qadam home">
+<span class="mark">q.</span> QADAM<span class="brand-sub">STEP OUT. FEEL MORE.</span>
+</a>
+<div class="header-tools">
+<a class="saved-link" href="destinations.html#explore">Saved <span id="saved-count" aria-live="polite">0</span>
+</a>
+<button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">Light mode</button>
+<button class="burger js-burger" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation">
+<span aria-hidden="true">☰</span>
+</button>
+</div>
+<nav id="main-nav" aria-label="Main navigation">
+<a href="index.html">Home</a>
+<a href="destinations.html" class="active" aria-current="page">Destinations</a>
+<a href="experiences.html">Experiences</a>
+<a href="journal.html">Field notes</a>
+<a href="about.html">Our team</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="page-heading shell">
+<p class="eyebrow">01 / FIND YOUR HORIZON</p>
+<h1>Different places.<br>
+<em>The same sense of wonder.</em>
+</h1>
+<p>Three starting points for your Kazakhstan travel wish list.</p>
+</div>
+<section class="destination-catalog shell" id="explore" aria-labelledby="places-title">
+<div class="section-top">
+<div>
+<p class="eyebrow">FIND YOUR NEXT STEP</p>
+<h2 id="places-title">Choose your landscape.</h2>
+</div>
+<p>Explore eight places.<br>Save what catches your eye.</p>
+</div>
+<div class="catalog-toolbar">
+<label>Search destinations<input id="destination-search" type="search" placeholder="Try lake, canyon, Almaty…">
+</label>
+<label>Landscape<select id="category-filter">
+<option value="all">All landscapes</option>
+<option value="mountain">Mountains</option>
+<option value="water">Lakes & water</option>
+<option value="canyon">Canyons & desert</option>
+<option value="city">City</option>
+</select>
+</label>
+<label>Sort by name<select id="destination-sort">
+<option value="asc">A → Z</option>
+<option value="desc">Z → A</option>
+</select>
+</label>
+<label class="saved-only">
+<input type="checkbox" id="saved-only"> Saved only</label>
+</div>
+<p class="catalog-status" id="catalog-status" role="status">
+</p>
+<div class="destination-grid" id="destination-cards">
+</div>
+<noscript>
+<p>Enable JavaScript to explore and search destinations.</p>
+</noscript>
+<dialog id="destination-dialog" aria-labelledby="dialog-title">
+<button type="button" id="close-dialog" class="dialog-close" aria-label="Close destination details">×</button>
+<img id="dialog-image" alt="">
+<div class="dialog-content">
+<p class="eyebrow" id="dialog-category">
+</p>
+<h2 id="dialog-title">
+</h2>
+<div id="dialog-photo-credit"></div>
+<p id="dialog-description">
+</p>
+<p class="note">Inspiration only. Confirm access and local conditions before travelling.</p>
+</div>
+</dialog>
+</section>
+<section class="comparison shell" id="compare" aria-labelledby="compare-title">
+<p class="eyebrow">THE BIG PICTURE</p>
+<h2 id="compare-title">Which place feels like you?</h2>
+<div class="table-scroll">
+<table>
+<caption>A simple comparison for inspiration, not a confirmed itinerary.</caption>
+<thead>
+<tr>
+<th scope="col">Destination</th>
+<th scope="col">Landscape</th>
+<th scope="col">Your kind of day</th>
+<th scope="col">Before you go</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Charyn Canyon</th>
+<td>Rock & open terrain</td>
+<td>Scenic walks & photography</td>
+<td>Check heat, wind and access</td>
+</tr>
+<tr>
+<th scope="row">Kolsai Lakes</th>
+<td>Lake & forest</td>
+<td>Walking & quiet views</td>
+<td>Check trail and park conditions</td>
+</tr>
+<tr>
+<th scope="row">Almaty</th>
+<td>City & mountain backdrop</td>
+<td>Culture & neighbourhood walks</td>
+<td>Plan transport and opening hours</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="note">Conditions and access can change. Confirm local guidance before travelling.</p>
+</section>
+</main>
+<footer>
+<div class="shell footer-grid">
+<div>
+<a class="brand" href="index.html">QADAM ↗</a>
+<p>STEP OUT. FEEL MORE.<br>A student guide to Kazakhstan.</p>
+</div>
+<div>
+<h2>Explore</h2>
+<a href="index.html">Home</a>
+<a href="destinations.html">Destinations</a>
+<a href="experiences.html">Experiences</a>
+<a href="journal.html">Field notes</a>
+<a href="about.html">Our team</a>
+</div>
+<div>
+<h2>Say hello</h2>
+<a href="mailto:hello@qadam.example">hello@qadam.example</a>
+<p>Almaty, Kazakhstan<br>Demo contact — student project</p>
+</div>
+<div>
+<h2>Stay curious</h2>
+<a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+<a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+<p>Social platform links;<br>no official QADAM accounts.</p>
+</div>
+</div>
+<div class="shell footer-bottom">
+<span>© 2026 QADAM. Educational project.</span>
+<span>5 EXPLORERS / ONE DIRECTION</span>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,139 @@
+'use strict';
+
+const cardsContainer = document.querySelector('#destination-cards');
+const searchInput = document.querySelector('#destination-search');
+const categoryFilter = document.querySelector('#category-filter');
+const sortSelect = document.querySelector('#destination-sort');
+const savedOnly = document.querySelector('#saved-only');
+const catalogStatus = document.querySelector('#catalog-status');
+const destinationDialog = document.querySelector('#destination-dialog');
+let modalOpener = null;
+
+// E1 — Member 1: native modal with close button, backdrop click and Escape.
+function openDestination(item, opener) {
+  modalOpener = opener;
+  document.querySelector('#dialog-title').textContent = item.name;
+  document.querySelector('#dialog-description').textContent = item.description;
+  document.querySelector('#dialog-category').textContent = item.category;
+  const image = document.querySelector('#dialog-image');
+  image.src = item.image;
+  image.alt = `Photograph of ${item.name}`;
+  document.querySelector('#dialog-photo-credit').replaceChildren(createPhotoCredit(item));
+  destinationDialog.showModal();
+}
+function closeDestination() {
+  destinationDialog.close();
+}
+document.querySelector('#close-dialog').addEventListener('click', closeDestination);
+destinationDialog.addEventListener('click', (event) => {
+  const bounds = destinationDialog.getBoundingClientRect();
+  if (event.target === destinationDialog &&
+      (event.clientX < bounds.left || event.clientX > bounds.right ||
+       event.clientY < bounds.top || event.clientY > bounds.bottom)) closeDestination();
+});
+destinationDialog.addEventListener('close', () => {
+  if (modalOpener && modalOpener.isConnected) modalOpener.focus();
+});
+
+// E4 — Member 4: toggle a favourite, save IDs and update the header counter.
+function toggleFavourite(id, button) {
+  const wasSaved = savedDestinations.includes(id);
+  savedDestinations = wasSaved
+    ? savedDestinations.filter((savedId) => savedId !== id)
+    : [...savedDestinations, id];
+  qadamStorage.write('qadam-favourites', savedDestinations);
+  updateSavedCount();
+  if (savedOnly.checked) {
+    renderCards();
+    savedOnly.focus();
+  } else {
+    updateFavouriteButton(button, id);
+  }
+}
+function updateFavouriteButton(button, id) {
+  const isSaved = savedDestinations.includes(id);
+  const item = destinations.find((entry) => entry.id === id);
+  button.textContent = isSaved ? 'Saved ✓' : 'Save +';
+  button.classList.toggle('is-saved', isSaved);
+  button.setAttribute('aria-pressed', String(isSaved));
+  button.setAttribute('aria-label', `${isSaved ? 'Unsave' : 'Save'} ${item.name}`);
+}
+
+// Image attribution is part of each photo card, with author, source and licence.
+function createPhotoCredit(item) {
+  const credit = document.createElement('p');
+  credit.className = 'photo-credit';
+  const sourceLink = document.createElement('a');
+  sourceLink.href = item.photoSource;
+  sourceLink.target = '_blank';
+  sourceLink.rel = 'noopener noreferrer';
+  sourceLink.textContent = `Photo: ${item.photoAuthor}`;
+  const licenseLink = document.createElement('a');
+  licenseLink.href = item.photoLicenseUrl || item.photoSource;
+  licenseLink.target = '_blank';
+  licenseLink.rel = 'noopener noreferrer';
+  licenseLink.textContent = item.photoLicense;
+  credit.append(sourceLink, document.createTextNode(' · '), licenseLink);
+  return credit;
+}
+
+// R3 — Member 3: create cards from data, combine search/category and show no results.
+function createDestinationCard(item) {
+  const card = document.createElement('article');
+  card.className = 'destination-card';
+  const image = document.createElement('img');
+  image.src = item.image;
+  image.alt = `Photograph of ${item.name}`;
+  image.loading = 'lazy';
+  const content = document.createElement('div');
+  content.className = 'card-content';
+  const category = document.createElement('p');
+  category.className = 'eyebrow';
+  category.textContent = item.category;
+  const title = document.createElement('h3');
+  title.textContent = item.name;
+  const description = document.createElement('p');
+  description.textContent = item.description;
+  const actions = document.createElement('div');
+  actions.className = 'card-actions';
+  const detailsButton = document.createElement('button');
+  detailsButton.type = 'button';
+  detailsButton.className = 'details-button';
+  detailsButton.textContent = 'Explore details';
+  detailsButton.setAttribute('aria-label', `Explore ${item.name}`);
+  detailsButton.addEventListener('click', () => openDestination(item, detailsButton));
+  const saveButton = document.createElement('button');
+  saveButton.type = 'button';
+  saveButton.className = 'save-button';
+  updateFavouriteButton(saveButton, item.id);
+  saveButton.addEventListener('click', () => toggleFavourite(item.id, saveButton));
+  actions.append(detailsButton, saveButton);
+  content.append(category, title, description, actions, createPhotoCredit(item));
+  card.append(image, content);
+  return card;
+}
+function renderCards() {
+  const query = searchInput.value.trim().toLowerCase();
+  const filtered = destinations.filter((item) => {
+    const matchesQuery = `${item.name} ${item.category} ${item.description}`.toLowerCase().includes(query);
+    const matchesCategory = categoryFilter.value === 'all' || item.category === categoryFilter.value;
+    return matchesQuery && matchesCategory && (!savedOnly.checked || savedDestinations.includes(item.id));
+  });
+  sortDestinations(filtered);
+  cardsContainer.replaceChildren();
+  filtered.forEach((item) => cardsContainer.append(createDestinationCard(item)));
+  catalogStatus.textContent = filtered.length === 0
+    ? 'No destinations found. Try another search or change your filters.'
+    : `${filtered.length} destination${filtered.length === 1 ? '' : 's'} to explore`;
+}
+searchInput.addEventListener('input', renderCards);
+categoryFilter.addEventListener('change', renderCards);
+savedOnly.addEventListener('change', renderCards);
+
+// E3 — Member 3: sort the filtered cards by name in either direction.
+function sortDestinations(items) {
+  const direction = sortSelect.value === 'desc' ? -1 : 1;
+  items.sort((first, second) => direction * first.name.localeCompare(second.name, 'en'));
+}
+sortSelect.addEventListener('change', renderCards);
+renderCards();
