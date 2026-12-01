@@ -53,7 +53,20 @@ function applyTheme(theme) {
   themeButton.setAttribute('aria-pressed', String(isLight));
   themeButton.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
 }
-applyTheme(qadamStorage.read('qadam-theme', 'dark'));
+// Use the system theme only when no valid preference is stored.
+function getStartingTheme() {
+  const savedTheme = qadamStorage.read('qadam-theme', null);
+
+  if (savedTheme === 'light' || savedTheme === 'dark') {
+    return savedTheme;
+  }
+
+  return window.matchMedia('(prefers-color-scheme: light)').matches
+    ? 'light'
+    : 'dark';
+}
+
+applyTheme(getStartingTheme());
 themeButton.addEventListener('click', () => {
   const theme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
   applyTheme(theme);
@@ -77,5 +90,15 @@ document.addEventListener('click', (event) => {
 
   if (isMenuOpen && !clickedInsideMenu && !clickedBurger) {
     setMenuOpen(false);
+  }
+});
+// Apply theme changes made in another tab of this site.
+window.addEventListener('storage', (event) => {
+  if (event.storageArea !== localStorage) {
+    return;
+  }
+
+  if (event.key === 'qadam-theme' || event.key === null) {
+    applyTheme(getStartingTheme());
   }
 });
