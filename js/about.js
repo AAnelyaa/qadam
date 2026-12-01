@@ -38,7 +38,13 @@ function validateForm(event) {
     [emailField, 'email-error', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value.trim()) ? '' : 'Enter an email like name@mail.kz.'],
     [dateField, 'date-error', isValidTravelDate(dateField.value) ? '' : 'Choose a real date from today on.'],
     [guestsField, 'guests-error', Number.isInteger(guests) && guests >= 1 && guests <= 10 ? '' : 'Choose a whole number of travellers from 1 to 10.'],
-    [messageField, 'message-error', messageField.value.length <= 300 ? '' : 'Use no more than 300 characters.']
+ [
+  messageField,
+  'message-error',
+  messageField.value.length <= messageField.maxLength
+    ? ''
+    : `Use no more than ${messageField.maxLength} characters.`
+]
   ];
   checks.forEach(([field, id, message]) => showFieldError(field, id, message));
   const firstError = checks.find((check) => check[2] !== '');
@@ -60,10 +66,25 @@ tripForm.addEventListener('input', () => {
 });
 
 // E6 — Member 5: live count and near-limit warning on the optional message.
+// Read the character limit from the HTML textarea.
 function updateCharacterCount() {
   const length = messageField.value.length;
-  messageCounter.textContent = `${length} / 300${length >= 270 ? ' — approaching the limit' : ''}`;
-  messageCounter.classList.toggle('near-limit', length >= 270);
+
+  const limit = messageField.maxLength > 0
+    ? messageField.maxLength
+    : 300;
+
+  const nearLimit =
+    length >= Math.ceil(limit * 0.9);
+
+  messageCounter.textContent =
+    `${length} / ${limit}${nearLimit ? ' — approaching the limit' : ''}`;
+
+  messageCounter.classList.toggle(
+    'near-limit',
+    nearLimit
+  );
+}
 }
 messageField.addEventListener('input', updateCharacterCount);
 updateCharacterCount();
@@ -128,4 +149,8 @@ tripForm.addEventListener('input', (event) => {
     fieldErrorIds.get(field),
     error
   );
+});
+// Update after the browser finishes resetting the form controls.
+tripForm.addEventListener('reset', () => {
+  window.requestAnimationFrame(updateCharacterCount);
 });
