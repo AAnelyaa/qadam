@@ -17,3 +17,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-vis
 
 /* Real destination photography: credit links stay with cards and their details. */
 .photo-credit{font-size:9px!important;line-height:1.7!important;color:var(--muted);margin-top:16px!important;padding-top:12px;border-top:1px solid var(--line);overflow-wrap:anywhere}.photo-credit a{text-decoration:underline;text-underline-offset:2px}.photo-credit a:hover{color:var(--accent)}#dialog-photo-credit .photo-credit{margin:0 0 18px!important;padding-top:0;border:0}.destination-card>img{object-position:center 45%}#dialog-image{object-position:center 45%}
+
+body.modal-open {
+  overflow: hidden;
+}
