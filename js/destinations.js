@@ -137,7 +137,20 @@ function sortDestinations(items) {
   const direction = sortSelect.value === 'desc' ? -1 : 1;
   items.sort((first, second) => direction * first.name.localeCompare(second.name, 'en'));
 }
-sortSelect.addEventListener('change', renderCards);
+// Save the sorting choice whenever the visitor changes it.
+sortSelect.addEventListener('change', () => {
+  qadamStorage.write('qadam-sort', sortSelect.value);
+
+  renderCards();
+});
+
+// Restore the saved sorting choice before creating the first cards.
+const savedSort = qadamStorage.read('qadam-sort', 'asc');
+
+sortSelect.value = savedSort === 'desc'
+  ? 'desc'
+  : 'asc';
+
 renderCards();
 // Reset the catalogue controls without reloading the page.
 const resetFiltersButton = document.createElement('button');
@@ -161,3 +174,30 @@ resetFiltersButton.addEventListener('click', () => {
   renderCards();
   searchInput.focus();
 });
+// Show a local illustration if a destination photo cannot load.
+function usePhotoFallback(event) {
+  const image = event.target;
+
+  if (image.tagName !== 'IMG') {
+    return;
+  }
+
+  if (image.getAttribute('src') === 'assets/steppe.svg') {
+    return;
+  }
+
+  image.src = 'assets/steppe.svg';
+
+  image.alt =
+    'Photo unavailable. Showing a landscape illustration.';
+}
+
+cardsContainer.addEventListener(
+  'error',
+  usePhotoFallback,
+  true
+);
+
+document
+  .querySelector('#dialog-image')
+  .addEventListener('error', usePhotoFallback);
