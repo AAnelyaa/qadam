@@ -102,3 +102,39 @@ window.addEventListener('storage', (event) => {
     applyTheme(getStartingTheme());
   }
 });
+// Refresh favourites when another tab changes the saved IDs.
+window.addEventListener('storage', (event) => {
+  if (event.storageArea !== localStorage) {
+    return;
+  }
+
+  if (
+    event.key !== 'qadam-favourites' &&
+    event.key !== null
+  ) {
+    return;
+  }
+
+  const stored = qadamStorage.read(
+    'qadam-favourites',
+    []
+  );
+
+  savedDestinations = Array.isArray(stored)
+    ? [
+        ...new Set(
+          stored.filter((id) =>
+            Number.isInteger(id) &&
+            id >= 1 &&
+            id <= 8
+          )
+        )
+      ]
+    : [];
+
+  updateSavedCount();
+
+  window.dispatchEvent(
+    new Event('qadam:favourites-updated')
+  );
+});
