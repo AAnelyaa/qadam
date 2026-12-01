@@ -201,3 +201,8 @@ cardsContainer.addEventListener(
 document
   .querySelector('#dialog-image')
   .addEventListener('error', usePhotoFallback);
+// Refresh visible cards after favourites change in another tab.
+window.addEventListener(
+  'qadam:favourites-updated',
+  renderCards
+);
