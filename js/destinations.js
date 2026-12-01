@@ -20,6 +20,7 @@ function openDestination(item, opener) {
   image.alt = `Photograph of ${item.name}`;
   document.querySelector('#dialog-photo-credit').replaceChildren(createPhotoCredit(item));
   destinationDialog.showModal();
+  document.body.classList.add('modal-open');
 }
 function closeDestination() {
   destinationDialog.close();
@@ -32,6 +33,7 @@ destinationDialog.addEventListener('click', (event) => {
        event.clientY < bounds.top || event.clientY > bounds.bottom)) closeDestination();
 });
 destinationDialog.addEventListener('close', () => {
+  document.body.classList.remove('modal-open');
   if (modalOpener && modalOpener.isConnected) modalOpener.focus();
 });
 
