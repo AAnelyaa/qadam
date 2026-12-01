@@ -69,3 +69,13 @@ function updateSavedCount() {
   document.querySelector('#saved-count').textContent = String(savedDestinations.length);
 }
 updateSavedCount();
+// Close the mobile menu when clicking outside the menu and its button.
+document.addEventListener('click', (event) => {
+  const isMenuOpen = mainNavigation.classList.contains('open');
+  const clickedInsideMenu = mainNavigation.contains(event.target);
+  const clickedBurger = burgerButton.contains(event.target);
+
+  if (isMenuOpen && !clickedInsideMenu && !clickedBurger) {
+    setMenuOpen(false);
+  }
+});
