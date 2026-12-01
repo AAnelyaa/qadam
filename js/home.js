@@ -24,3 +24,15 @@ hero.addEventListener('keydown', (event) => {
     moveSlide(event.key === 'ArrowRight' ? 1 : -1);
   }
 });
+// Home selects the first slide; End selects the last slide.
+hero.addEventListener('keydown', (event) => {
+  if (event.key === 'Home' || event.key === 'End') {
+    event.preventDefault();
+
+    showSlide(
+      event.key === 'Home'
+        ? 0
+        : slideChoices.length - 1
+    );
+  }
+});
