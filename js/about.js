@@ -31,6 +31,7 @@ function isValidTravelDate(value) {
 }
 function validateForm(event) {
   event.preventDefault();
+  dateField.min = todayDate();
   const guests = Number(guestsField.value);
   const checks = [
     [nameField, 'name-error', nameField.value.trim() === '' ? 'Please enter your name.' : ''],
@@ -66,3 +67,65 @@ function updateCharacterCount() {
 }
 messageField.addEventListener('input', updateCharacterCount);
 updateCharacterCount();
+// Recheck an invalid field while the visitor corrects it.
+const fieldErrorIds = new Map([
+  [nameField, 'name-error'],
+  [emailField, 'email-error'],
+  [dateField, 'date-error'],
+  [guestsField, 'guests-error'],
+  [messageField, 'message-error']
+]);
+
+tripForm.addEventListener('input', (event) => {
+  const field = event.target;
+
+  if (!fieldErrorIds.has(field)) {
+    return;
+  }
+
+  if (field.getAttribute('aria-invalid') !== 'true') {
+    return;
+  }
+
+  let error = '';
+
+  if (
+    field === nameField &&
+    field.value.trim() === ''
+  ) {
+    error = 'Please enter your name.';
+  } else if (
+    field === emailField &&
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim())
+  ) {
+    error = 'Enter an email like name@mail.kz.';
+  } else if (
+    field === dateField &&
+    !isValidTravelDate(field.value)
+  ) {
+    error = 'Choose a real date from today on.';
+  } else if (field === guestsField) {
+    const guests = Number(field.value);
+
+    if (
+      !Number.isInteger(guests) ||
+      guests < 1 ||
+      guests > 10
+    ) {
+      error =
+        'Choose a whole number of travellers from 1 to 10.';
+    }
+  } else if (
+    field === messageField &&
+    field.value.length > field.maxLength
+  ) {
+    error =
+      `Use no more than ${field.maxLength} characters.`;
+  }
+
+  showFieldError(
+    field,
+    fieldErrorIds.get(field),
+    error
+  );
+});
