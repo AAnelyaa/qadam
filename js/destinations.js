@@ -139,3 +139,25 @@ function sortDestinations(items) {
 }
 sortSelect.addEventListener('change', renderCards);
 renderCards();
+// Reset the catalogue controls without reloading the page.
+const resetFiltersButton = document.createElement('button');
+
+resetFiltersButton.type = 'button';
+resetFiltersButton.className = 'theme-toggle';
+resetFiltersButton.textContent = 'Reset filters';
+
+document
+  .querySelector('.catalog-toolbar')
+  .append(resetFiltersButton);
+
+resetFiltersButton.addEventListener('click', () => {
+  searchInput.value = '';
+  categoryFilter.value = 'all';
+  sortSelect.value = 'asc';
+  savedOnly.checked = false;
+
+  qadamStorage.write('qadam-sort', 'asc');
+
+  renderCards();
+  searchInput.focus();
+});
