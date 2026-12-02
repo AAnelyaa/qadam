@@ -85,7 +85,7 @@ function updateCharacterCount() {
     nearLimit
   );
 }
-}
+
 messageField.addEventListener('input', updateCharacterCount);
 updateCharacterCount();
 // Recheck an invalid field while the visitor corrects it.
