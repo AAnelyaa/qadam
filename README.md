@@ -1,99 +1,116 @@
-# QADAM — Discover Kazakhstan
+# QADAM — Step out. Feel more.
 
-A five-page responsive student website about thoughtful travel in Kazakhstan.
-The Midterm 1 design is continued in Midterm 2 with vanilla JavaScript. No framework, UI library, copied plugin, payment system or backend is used.
+A Kazakhstan travel guide continued from the same Midterm 2 project. The five public pages retain their design, photos, navigation, slider, modal, search, filters, sorting, favourites, theme, FAQ and form counter. The Final adds an Express server, PostgreSQL persistence, five API routes and a separate local admin page.
 
-## Run
+**Submission note:** the assessment PDF allows 1–4 students. This team reports five members. Confirm the five-person arrangement with the instructor; the code cannot resolve this requirement. Actual names and teacher feedback were not supplied. Replace Member 1–5 with your real names and agree on the responsibilities below.
 
-Unzip the complete archive, then open `qadam/index.html`. Keep the folder structure intact. For reliable browser storage across pages, use VS Code Live Server or an HTTP server, and use the same origin on every page. Direct `file:` storage behaviour depends on the browser. No build or package installation is required. A local Python option is `python -m http.server 8000` from the qadam folder, then open `http://localhost:8000`.
+## Run locally (Windows / macOS / Linux)
 
-## Pages — one per team member
+Prerequisites: Node.js 20 or newer with npm, PostgreSQL running, and your own PostgreSQL username/password. PostgreSQL 17 is a suitable version. This is a Node application: do not open HTML by double-clicking or use Live Server.
 
-| Member placeholder | Page | Purpose |
-| --- | --- | --- |
-| Member 1 | index.html | Home and landscape slider |
-| Member 2 | destinations.html | Destination catalogue and comparison |
-| Member 3 | experiences.html | Sample day and packing tools |
-| Member 4 | journal.html | Field notes and FAQ |
-| Member 5 | about.html | Demo trip form and team |
+1. Extract the project, then open the folder containing `package.json` in VS Code.
+2. In pgAdmin, connect to your local PostgreSQL server. Right-click **Databases → Create → Database**, enter `qadam`, and save. Alternatively run `CREATE DATABASE qadam;` from a connection to the `postgres` database, outside a transaction.
+3. Copy `.env.example` to `.env` in the project root. Turn on file extensions in Explorer so the name does not become `.env.txt`. Set `PGUSER` and `PGPASSWORD` to your own local credentials. Keep `PGDATABASE=qadam`, `PGHOST=localhost`, `PGPORT=5432`, `PORT=3000`. Never commit `.env` or post a password in chat.
+4. In a terminal in this folder run:
 
-Page responsibility from Midterm 1 and feature ownership in Midterm 2 are separate: shared features necessarily work across pages. Replace `Team member 1–5` with your actual names. No actual names or student-authored commit history have been invented.
+```sh
+npm ci
+npm run db:init
+npm start
+```
 
-## Midterm 2 features
+5. Open **http://localhost:3000/**. Open **http://localhost:3000/admin.html** directly for administration. Stop Node with Ctrl+C. On later runs, start PostgreSQL and run `npm start` again.
 
-Exactly two JavaScript features are assigned to each member: four required features plus six distinct extras.
+`db:init` creates missing tables and seeds ten destinations. It does not drop tables or delete requests. Seed conflicts are ignored; existing edits are retained. If you deliberately delete a seed destination, re-running the seed can recreate it. Do not reinitialise during the persistence demonstration.
 
-| Owner | Feature | Page | Source |
-| --- | --- | --- | --- |
-| Member 1 | R1: mobile burger, closes on a link and Escape | All pages | js/common.js |
-| Member 1 | E1: destination modal, × / backdrop / Escape, restored focus | Destinations | js/destinations.js |
-| Member 2 | R2: light/dark body class, remembered with localStorage | All pages | js/common.js |
-| Member 2 | E2: looping slider, previous/next and arrow keys | Home | js/home.js |
-| Member 3 | R3: 8 object records → DOM cards, live search, category filter, empty state | Destinations | js/data.js, js/destinations.js |
-| Member 3 | E3: sort current results by name, A–Z and Z–A | Destinations | js/destinations.js |
-| Member 4 | R4: validated form, inline errors, no reload, success and reset | Our team | js/about.js |
-| Member 4 | E4: favourites on every card, saved filter, header count, localStorage | Destinations; counter everywhere | js/common.js, js/destinations.js |
-| Member 5 | E5: FAQ accordion; opening an answer closes the previous one | Field notes | js/journal.js |
-| Member 5 | E6: live 0/300 message count, warning at 270, reset after success | Our team | js/about.js |
+**Troubleshooting:** connection refused → start PostgreSQL/check host and port; authentication failed → correct your local password; database missing → create `qadam`; address in use → stop the other Node process or change PORT and the browser address. The terminal prints startup/database errors. The browser displays a short API failure instead of a false success.
 
-Slider keyboard: focus a slideshow control with Tab, then press Left/Right. The slideshow deliberately does not auto-advance. Native dialog handles Escape and focus trapping. Search, category, favourites-only and sort combine; clearing a query does not discard other filters. The data array itself is never reordered.
+## Continue your existing repository
 
-The city/mountain packing tabs, team disclosures and hover animation are retained CSS/native HTML interactions; they are not counted as extra JavaScript features.
+Use the same `AAnelyaa/qadam` repository and keep its Git history. Copy this project's contents into your existing checkout. The original HTML/CSS/JS/assets now live under `public/`; remove their older duplicate copies from the repository root after checking the new files. Keep the root documentation and photo credits. Do not copy `node_modules`, `.env` or another `.git` directory. Review `git status` and the diff before making a truthful commit such as `Add Express API, PostgreSQL persistence and final admin page`.
 
-## Form rules
+This archive has not been pushed to GitHub. Your old GitHub Pages URL remains the Midterm static deployment: GitHub Pages does not run Node or PostgreSQL. The assessment requires the local server/database demonstration; online hosting is optional. Do not upload `.env` to make the static URL work.
 
-Name is trimmed and must be nonempty. Email must match the basic `name@mail.kz` shape. Date must be a real date from local today onwards. Group size must be an integer between 1 and 10. Optional message accepts up to 300 characters. Every error appears next to its field and uses aria-invalid; the first invalid field receives focus. Invalid submissions retain the form. A valid submission shows a text-only acknowledgement and resets fields and counter. Nothing is sent, booked or stored from this form.
+## Structure
 
-## Midterm 1 base
+- `public/`: five original public pages, local photos, styles and vanilla JS; `admin.html` is accessible only by its direct address, with no public navigation link.
+- `server/index.js`: connection check and server startup; `server/app.js`: five routes and error handling; `server/db.js`: connection pool; `server/validation.js`: independent input checks; `server/photo-library.json`: allowed local photos and their credits.
+- `database/schema.sql`, `database/seed.sql`: two tables and ten real destination entries.
+- `scripts/init-db.js`: transactional setup; `tests/`: validation and opt-in integration checks.
+- `docs/presentation.pdf`: six-slide pitch; `DEFENSE_KZ.md`: five-person demonstration plan; `docs/TEST_RESULTS.md`: actual checks and limits.
+- `docs/midterm2-data.js`: reference archive of the former static data, never loaded by the website.
 
-- Exactly five linked HTML pages, common header/footer, one stylesheet.
-- Current page has an active style and aria-current.
-- Semantic header/nav/main/section/article/footer; keyboard focus and skip link.
-- Two sections on every page. Only the home page has a large hero with CTA.
-- Ten different section structures: fullscreen layered hero; horizontal journey steps; toolbar + generated card catalogue; comparison table; side introduction + vertical time list; packing band with nested controls; newspaper article; side heading + FAQ; side introduction + multi-row form; full-width expandable team roster.
-- Mobile <768px, tablet 768–1023px, desktop >=1024px; footer becomes a single column on mobile. Table scrolls within its own wrapper.
-- Dark and light palettes; reduced motion support; original local SVG illustrations.
+## API (same origin)
 
-## Code rules
+| Method | Route | Input | Success | Errors |
+|---|---|---|---|---|
+| GET | `/api/destinations` | None | 200, array | 500 |
+| POST | `/api/destinations` | name, category, image, description | 201, created object | 400, 413, 500 |
+| DELETE | `/api/destinations/:id` | Positive integer ID | 204, empty body | 400, 404, 500 |
+| POST | `/api/trip-requests` | name, email, date (YYYY-MM-DD), guests (integer), message (optional) | 201, saved object | 400, 413, 500 |
+| GET | `/api/trip-requests` | None | 200, newest-first array | 500 |
 
-Scripts are separate files in js/, loaded in head with defer. Only common.js runs on every page; page scripts load where needed. No inline event handlers, var, loose equality, innerHTML or third-party JavaScript libraries. DOM cards use createElement and textContent. Styles stay in CSS; classes control state. A short owner/feature comment appears above every feature. Storage reads/writes catch failures, so a blocked localStorage does not stop the page; persistence cannot work when the browser forbids storage.
+Bodies and errors are JSON except DELETE success: HTTP 204 requires an empty body. Validation errors contain `error` plus field messages in `fields`. Unknown API routes return JSON 404. Invalid JSON returns 400. Unexpected database failures are logged with `console.error` and return a short 500 without credentials or SQL.
 
-Bonus fetch/JSON loading was not added: the required data.js array is used, with no unnecessary fetch setup or server dependency.
+Destinations: name 2–100 trimmed characters, category `city|water|mountain|canyon`, image from the local photo allowlist, description 10–1000 trimmed characters. Photo credits come from the server allowlist. Trip requests: name 1–100, basic valid email up to 254, real date today or later (server timezone Asia/Qyzylorda), integer guests 1–10, optional message up to 300. Browser checks improve feedback; server validation still runs when JavaScript/browser checks are bypassed.
 
-## Repository and GitHub Pages — team action still required
+All visitor-provided query values use PostgreSQL `$1`, `$2`, etc. Dynamic text is rendered with `textContent`/DOM creation. This local coursework admin intentionally has no login, as the brief allows; a real public deployment would need authentication and authorisation before exposing request data or write endpoints.
 
-The supplied PDFs require the SAME Midterm 1 GitHub repository. No repository URL, existing Git history, GitHub Pages URL or teacher feedback was supplied, so no repository has been created, no deployment claimed and no student commits fabricated. Copy these files into that existing repository; replace the old root files, add js/ and keep assets/. Every member must review and understand their two features and make at least three genuine commits containing their own JavaScript work. Do not submit invented authors or split someone else's changes to imitate participation.
+## Database fields
 
-Suggested real work stages per member: implement their feature, check/fix edge cases, and finish accessibility/integration. Describe the actual changes in each commit. Update the existing GitHub Pages deployment and add its real URL here before submission.
+| Table | Field | Type / constraints |
+|---|---|---|
+| destinations | id | SERIAL PRIMARY KEY |
+| destinations | name | VARCHAR(100), NOT NULL, UNIQUE, length CHECK |
+| destinations | category | VARCHAR(20), NOT NULL, allowed-values CHECK |
+| destinations | image | VARCHAR(255), NOT NULL |
+| destinations | description | TEXT, NOT NULL, length CHECK |
+| destinations | photo_author | VARCHAR(200), NOT NULL, default empty |
+| destinations | photo_license | VARCHAR(100), NOT NULL, default empty |
+| destinations | photo_source, photo_license_url | TEXT, NOT NULL, default empty |
+| destinations | created_at | TIMESTAMPTZ, NOT NULL, default NOW() |
+| trip_requests | id | SERIAL PRIMARY KEY |
+| trip_requests | name | VARCHAR(100), NOT NULL, length CHECK |
+| trip_requests | email | VARCHAR(254), NOT NULL, @ CHECK |
+| trip_requests | travel_date | DATE, NOT NULL |
+| trip_requests | guests | INTEGER, NOT NULL, 1–10 CHECK |
+| trip_requests | message | VARCHAR(300), NOT NULL, default empty |
+| trip_requests | created_at | TIMESTAMPTZ, NOT NULL, default NOW() |
 
-## Verification performed
+The tables represent independent catalogue entries and general travel enquiries. An enquiry does not select one destination, so no artificial foreign key is added. Ten seeds reuse eight existing credited photos where the location matches (Aktau/Altyn-Emel and Kok Tobe/Almaty). See PHOTO_CREDITS.md.
 
-Node syntax checks pass for all six .js files. A temporary simulated-DOM regression harness verified menu toggle/link/Escape, theme save, eight generated cards, no results, category filtering, descending sort, modal open/backdrop close/focus restoration, favourite save/remove/filter, slider loops and keyboard changes, one-open FAQ, invalid/valid form behaviour, whitespace/email/past date/group-size checks, no reload, reset, text-only visitor output, character warning/reset and blocked-storage fallback.
+## Reviewed issues / fixes
 
-This is logic testing, not a browser rendering or native dialog/focus test. The browser automation tool is unavailable in this turn, so the final Midterm 2 version has NOT been visually verified at 375px/1280px or with browser Console. The prior design was browser-checked before JavaScript was added. Complete the manual checks below before defence.
+No separate teacher feedback was provided; these are verified implementation changes, not invented instructor comments.
 
-## Manual acceptance checklist
+| Previous behaviour / issue | Final fix | Location |
+|---|---|---|
+| Hero mountains kept the same brightness across themes | Scene brightness and overlay now follow the body theme | public/final.css |
+| Catalogue used a hardcoded array | async/await API fetch, loading/error/retry and live refresh | public/js/destinations.js |
+| Form only demonstrated local validation | Real JSON POST, saved ID, server errors, reset only after success | public/js/about.js |
+| Saved IDs were restricted to the original 8 records | Positive IDs from newly created destinations also work | public/js/common.js |
+| No persistent catalogue or enquiries | Two real PostgreSQL tables, 10 seeds, five routes | server/, database/ |
+| No administrator operations | View requests, add and delete destinations | public/admin.html, public/js/admin.js |
+| Old copy described an offline demo | Copy now explains server-backed enquiries and distinguishes booking | public/about.html, public/journal.html |
 
-1. Open all five pages at 375px, 768px and 1280px with Console open. Check for horizontal page overflow and red errors.
-2. On mobile, open/close burger, use a link, reopen and press Escape. Check every page.
-3. Change theme, reload, navigate to another page. Repeat with the other theme.
-4. Count 8 initial cards. Search `lake`, combine with Water, then type a nonsense query: empty-state message. Restore All and clear the search. Sort both directions.
-5. Open a destination; close with ×, outside click and Escape separately. Tab should stay inside the open dialog; focus should return to its opener.
-6. Save two cards. Reload and navigate between pages: count persists. Enable Saved only; remove a card; unsave the last one: empty state and zero count.
-7. Use previous at slide 1 and next at slide 3: wrapping. Focus a control and use arrow keys. Check the landscape labels too.
-8. Open two FAQ answers successively: only the newest stays open.
-9. Submit empty form; try spaces-only name, malformed email, past date and 0, 11 or 2.5 travellers. Error messages must appear beside the fields. The page must not reload and data must not clear.
-10. Type 270+ characters: warning. Submit valid fields with today's date and 1–10 travellers: success, fields cleared, counter 0/300. Check that no network submission happens.
-11. Block localStorage: page interactions should still work, while persistence is unavailable. Restore permissions and recheck.
+## Five-person responsibility / pitch plan
 
-See DEFENSE_KZ.md for a short explanation of the code and questions to practise.
+| Member | Main responsibility | Files / demonstration |
+|---|---|---|
+| 1 | Retained navigation + modal; theme correction | common.js, destinations.js modal, final.css; Escape and focus; light/dark mountains |
+| 2 | Catalogue fetch and admin catalogue actions | destinations.js, admin.js; add, refresh and delete a temporary direction |
+| 3 | PostgreSQL structure and seed | schema.sql, seed.sql, db.js, init-db.js; show both tables and 10 seeds |
+| 4 | Browser/server form validation and persisted enquiries | about.js, validation.js; invalid input then real submit, admin request and restart |
+| 5 | Express API, status codes, setup and QA | app.js, index.js, tests/, README; parameterised queries and API errors |
 
-## Focused visual update — Experiences, Field notes and Our team
+This is a proposed final division, not a claim that someone authored commits they did not make. Each member should understand their code, make actual contributions under their own account when required, and speak in the pitch. Read DEFENSE_KZ.md for the exact five-minute sequence.
 
-Only these three pages load details.css. The other two pages and all six JavaScript files are unchanged. Experiences now pairs a perforated illustrated day pass with four thumbnail itinerary rows; the packing panel has an original backpack illustration and a CSS-only all-checked message. Field notes uses a taped-photo notebook composition, a three-part reminder strip and numbered FAQ. Our team shows original decorative avatar illustrations, expanded feature assignments and a ticket-style form. The people section now precedes the form. These refine existing sections; they do not add pages, hero sections or JavaScript feature assignments. Each page still has two sections, and every member still owns exactly two JS features.
+## Verification
 
-Avatar illustrations are decorative placeholders, not photographs or portraits of the real team. Replace the visible member names with your real names before submission. New artwork is local SVG. Both themes, 375px/tablet/desktop CSS and reduced-motion styles are provided. The complete prior JS logic harness passes after these markup edits, and nested HTML, local assets, labels, IDs, section count and identical shared headers/footers were checked. Final visual browser verification remains unavailable in this session.
+```sh
+npm test
+```
 
-## Real destination photography
+Runs validation checks, controlled Express route checks and jsdom interaction checks. See docs/TEST_RESULTS.md for the distinction between mocks and real PostgreSQL checks. The destructive-write integration suite is skipped by default. To run it, create a separate disposable database (for example `qadam_integration`), initialise it with `PGDATABASE=qadam_integration npm run db:init`, and run `QADAM_TEST_DATABASE=1 PGDATABASE=qadam_integration npm run test:integration` on bash. PowerShell: set `$env:PGDATABASE='qadam_integration'`, run `npm run db:init`, set `$env:QADAM_TEST_DATABASE='1'`, then run `npm run test:integration`. Never use a real enquiries database for this test. It checks five endpoints, validation, duplicate names, injection-as-data, restart persistence, 204/404, public pages and private source files.
 
-The eight destination cards now load genuine, locally stored destination photos from assets/photos/ instead of landscape illustrations. Modal windows use the same corresponding photos. Author/source/licence links appear with each photo; full attribution is in PHOTO_CREDITS.md. Photography is from Wikimedia Commons and is not AI-generated. The files themselves work offline; external credit links need a connection. This changes presentation only: five pages, two sections per page and the ten JavaScript features remain the same.
+Before defence: submit a new enquiry, see it in admin, stop/restart Node without reseeding, and see it again. Add a temporary destination, refresh the public catalogue, then delete it. Show invalid form fields and explain independent server validation. Toggle theme on Home, test burger on a narrow viewport and modal ×/Escape/outside/focus. Check docs/TEST_RESULTS.md for environment limitations, and test the full stack on the presenting laptop.

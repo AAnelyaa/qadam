@@ -1,0 +1,1081 @@
+/* Focused visual update for Experiences, Field notes and Our team.
+   Existing ten JavaScript features and their selectors are preserved. */
+.experiences-page .page-heading,.field-page .page-heading,.team-page .page-heading {
+  padding-bottom:44px
+}
+/* Experiences: a perforated day pass next to four illustrated itinerary rows. */
+.day-section:has(.day-pass) {
+  gap:50px;
+  align-items:flex-start
+}
+.day-section .day-pass {
+  width:32%;
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+  display:block
+}
+.pass-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:17px 20px;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1.4px
+}
+.pass-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 4px #b2d97c15
+}
+.day-pass-visual {
+  height:235px;
+  position:relative;
+  overflow:hidden
+}
+.day-pass-visual img {
+  transition:transform .8s;
+  object-position:65% center
+}
+.day-pass:hover .day-pass-visual img {
+  transform:scale(1.06)
+}
+.day-pass-label {
+  position:absolute;
+  left:19px;
+  bottom:18px;
+  color:#fff;
+  font-size:24px;
+  font-weight:900;
+  line-height:1;
+  letter-spacing:-.7px;
+  text-shadow:0 1px 12px #0008
+}
+.day-pass-copy {
+  padding:24px
+}
+.day-pass-copy .large-number {
+  font-size:94px;
+  letter-spacing:-7px;
+  float:left;
+  line-height:1;
+  margin-right:16px
+}
+.day-pass-copy h2 {
+  font-size:27px;
+  padding-top:9px;
+  letter-spacing:-1px
+}
+.day-section .day-pass-copy>p {
+  clear:both;
+  padding-top:23px;
+  font-size:12px;
+  margin:0;
+  max-width:none
+}
+.pass-bottom {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  border-top:1px dashed var(--line);
+  padding-top:20px;
+  margin-top:24px;
+  font-size:8px;
+  letter-spacing:1px;
+  color:var(--muted)
+}
+.experiences-page .timeline {
+  width:68%;
+  counter-reset:stop
+}
+.timeline .moment {
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:19px;
+  padding:25px 0;
+  border-top:1px solid var(--line);
+  min-height:188px
+}
+.moment-number {
+  position:absolute;
+  right:4px;
+  bottom:9px;
+  font-size:61px;
+  line-height:1;
+  font-weight:900;
+  color:var(--ink);
+  opacity:.035;
+  pointer-events:none
+}
+.timeline .moment time {
+  font-size:10px;
+  flex:0 0 40px;
+  align-self:flex-start;
+  padding-top:8px
+}
+.timeline .moment>div {
+  flex:1;
+  min-width:0;
+  position:relative;
+  z-index:1
+}
+.timeline .moment h3 {
+  font-size:24px;
+  letter-spacing:-.8px
+}
+.timeline .moment p {
+  font-size:12px;
+  line-height:1.8;
+  margin:12px 0 18px
+}
+.timeline .moment .tag {
+  font-size:7px;
+  letter-spacing:1px
+}
+.moment-image {
+  width:136px;
+  height:137px;
+  flex-shrink:0;
+  border-radius:9px;
+  overflow:hidden;
+  transform:rotate(3deg);
+  border:4px solid var(--soft);
+  transition:transform .35s
+}
+.moment:nth-child(even) .moment-image {
+  transform:rotate(-3deg)
+}
+.moment:hover .moment-image {
+  transform:rotate(0) scale(1.045)
+}
+.moment-image img {
+  object-position:60% center
+}
+.timeline .moment:hover {
+  padding-left:0;
+  background:transparent
+}
+.experiences-page .packing {
+  padding:58px 0;
+  background:linear-gradient(130deg,var(--soft),var(--paper));
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line)
+}
+.experiences-page .packing-inner {
+  align-items:flex-start;
+  gap:65px
+}
+.experiences-page .packing-inner>div:first-child {
+  width:35%
+}
+.experiences-page .packing-tools {
+  width:65%;
+  padding-top:8px
+}
+.packing h2 {
+  font-size:38px;
+  line-height:1.1
+}
+.kit-illustration {
+  margin-top:25px;
+  width:100%;
+  max-width:300px
+}
+.kit-illustration img {
+  height:auto;
+  border-radius:14px
+}
+.experiences-page .packing-tools fieldset {
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:25px;
+  gap:12px;
+  background:var(--paper)
+}
+.experiences-page fieldset legend {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:.5px
+}
+.experiences-page fieldset label {
+  width:100%;
+  padding:14px 12px;
+  background:var(--soft);
+  font-size:12px;
+  gap:12px;
+  border:1px solid transparent;
+  border-radius:6px
+}
+.experiences-page fieldset label:has(input:checked) {
+  border-color:var(--line);
+  background:var(--soft);
+  text-decoration:none
+}
+.kit-status {
+  width:100%;
+  padding-top:17px;
+  margin-top:8px!important;
+  border-top:1px dashed var(--line);
+  font-size:11px;
+  color:var(--muted)
+}
+.kit-ready {
+  display:none;
+  color:var(--accent);
+  font-weight:700
+}
+fieldset:not(:has(input:not(:checked))) .kit-ready {
+  display:inline
+}
+fieldset:not(:has(input:not(:checked))) .kit-pending {
+  display:none
+}
+.experiences-page .pack-tabs label {
+  border-radius:5px;
+  min-height:46px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.experiences-page .packing-tools>.note {
+  font-size:10px;
+  max-width:370px;
+  line-height:1.8
+}
+/* Field notes: a paper journal with taped photograph and a closing reminder strip. */
+.notebook.editorial {
+  padding:35px 35px 0;
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:14px;
+  margin-bottom:60px;
+  gap:34px;
+  position:relative
+}
+.notebook .editorial-title {
+  border:0;
+  padding:0;
+  align-items:flex-start
+}
+.notebook-index {
+  width:35%;
+  display:flex;
+  flex-direction:column;
+  gap:15px
+}
+.notebook-index .eyebrow {
+  margin:0;
+  font-size:8px
+}
+.issue-number {
+  font-size:48px;
+  font-weight:900;
+  line-height:1;
+  letter-spacing:-2px
+}
+.issue-number>span {
+  font-size:7px;
+  letter-spacing:1px;
+  color:var(--muted);
+  font-weight:400;
+  display:block;
+  margin-top:12px
+}
+.notebook .editorial-title h2 {
+  width:65%;
+  font-size:40px;
+  line-height:1.06
+}
+.notebook.editorial>figure {
+  position:relative;
+  overflow:visible;
+  padding:11px 11px 14px;
+  background:#e8e1c9;
+  transform:rotate(-3deg);
+  margin:10px 0 30px;
+  width:calc(35% - 17px);
+  box-shadow:0 15px 30px #0002
+}
+.notebook.editorial>figure::before {
+  content:'';
+  position:absolute;
+  top:-14px;
+  left:calc(50% - 41px);
+  width:82px;
+  height:28px;
+  background:#aabd8270;
+  transform:rotate(4deg);
+  z-index:1;
+  border-inline:1px dashed #879d6760
+}
+.notebook.editorial>figure>img {
+  height:310px;
+  border-radius:0;
+  object-position:55% center
+}
+.notebook.editorial>figure:hover>img {
+  transform:none
+}
+.notebook figcaption {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  font-size:7px;
+  color:#465643;
+  letter-spacing:.6px;
+  padding-top:5px
+}
+.photo-stamp {
+  position:absolute;
+  right:-17px;
+  bottom:40px;
+  border:2px solid #426741;
+  color:#426741;
+  border-radius:50%;
+  width:85px;
+  height:85px;
+  background:#e8e1c9e0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-size:10px;
+  font-weight:800;
+  line-height:1.4;
+  letter-spacing:1px;
+  transform:rotate(12deg)
+}
+.notebook .notebook-story {
+  width:calc(65% - 17px);
+  columns:1;
+  font-size:14px;
+  line-height:1.9
+}
+.story-meta {
+  display:flex;
+  justify-content:space-between;
+  padding-bottom:18px;
+  margin-bottom:20px;
+  border-bottom:1px solid var(--line);
+  font-size:8px;
+  letter-spacing:1.2px;
+  color:var(--muted)
+}
+.notebook .dropcap:first-letter {
+  font-family:Georgia,serif;
+  font-weight:400;
+  font-size:68px;
+  padding-top:5px
+}
+.notebook blockquote {
+  font-family:Georgia,serif;
+  font-size:30px;
+  line-height:1.3;
+  font-weight:400;
+  font-style:italic;
+  padding-left:20px;
+  margin:24px 0
+}
+.journal-takeaways {
+  display:flex;
+  width:calc(100% + 70px);
+  margin:0 -35px;
+  padding:25px 35px;
+  border-top:1px dashed var(--line);
+  background:#7e9a6010;
+  gap:22px;
+  border-radius:0 0 14px 14px
+}
+.journal-takeaways p {
+  flex:1;
+  margin:0;
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.8
+}
+.journal-takeaways p>span {
+  display:block;
+  color:var(--accent);
+  font-size:8px;
+  letter-spacing:1px;
+  font-weight:700;
+  margin-bottom:7px
+}
+.field-page .faq {
+  padding:0;
+  background:transparent;
+  gap:55px;
+  margin-bottom:65px
+}
+.field-page .faq h2 {
+  font-size:35px
+}
+.field-page .faq-list {
+  padding:0 25px;
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:12px
+}
+.field-page .faq details:last-child {
+  border-bottom:0
+}
+.field-page .faq summary {
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:16px;
+  min-height:30px
+}
+.faq-number {
+  font-size:10px;
+  letter-spacing:1px;
+  color:var(--accent);
+  flex-shrink:0
+}
+.faq-question {
+  font-size:13px;
+  line-height:1.6;
+  flex:1
+}
+.field-page .faq summary::after {
+  flex-shrink:0;
+  font-size:22px
+}
+.field-page .faq details p {
+  padding-left:32px;
+  font-size:12px;
+  line-height:1.9
+}
+.faq-compass {
+  position:relative;
+  width:132px;
+  height:132px;
+  border:1px dashed var(--line);
+  border-radius:50%;
+  margin-top:32px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px
+}
+.faq-compass>span {
+  font-size:8px;
+  color:var(--accent)
+}
+.faq-compass>small {
+  font-size:6px;
+  letter-spacing:1px;
+  color:var(--muted)
+}
+.faq-compass i {
+  width:0;
+  height:0;
+  border-left:12px solid transparent;
+  border-right:12px solid transparent;
+  border-bottom:45px solid var(--accent);
+  transform:rotate(35deg);
+  position:absolute;
+  left:51px;
+  top:27px;
+  transform-origin:50% 100%;
+  transition:transform .7s
+}
+.faq-compass i::after {
+  content:'';
+  position:absolute;
+  left:-12px;
+  top:45px;
+  border-left:12px solid transparent;
+  border-right:12px solid transparent;
+  border-top:38px solid var(--line)
+}
+.faq-compass:hover i {
+  transform:rotate(-25deg)
+}
+/* Our team: illustrated profiles, feature chips and a ticket-like planning form. */
+.team-page .team {
+  padding-bottom:60px
+}
+.team-page .team .section-top {
+  margin-bottom:28px
+}
+.team-page .team .section-top h2 {
+  font-size:36px
+}
+.team-page .team-roster {
+  border:0;
+  display:flex;
+  flex-direction:column;
+  gap:12px
+}
+.team-page .team-roster>article {
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--soft);
+  overflow:hidden
+}
+.team-page .member summary {
+  padding:18px 24px;
+  gap:23px
+}
+.team-page .member summary:hover {
+  padding:18px 24px;
+  background:#aacb7110
+}
+.team-page .member summary>.member-id {
+  width:24px;
+  font-size:10px;
+  color:var(--muted)
+}
+.member-avatar {
+  width:65px;
+  height:65px;
+  border-radius:13px;
+  flex-shrink:0;
+  transition:transform .3s
+}
+.member summary:hover .member-avatar {
+  transform:rotate(-5deg)
+}
+.member-identity {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:6px
+}
+.member-name {
+  font-size:24px;
+  font-weight:700;
+  line-height:1.2;
+  letter-spacing:-.6px
+}
+.member-role {
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:.3px
+}
+.member-feature-count {
+  font-size:8px;
+  letter-spacing:1px;
+  color:var(--muted);
+  border:1px solid var(--line);
+  padding:6px 10px;
+  border-radius:30px;
+  white-space:nowrap
+}
+.team-page .member-info {
+  padding:6px 24px 25px 136px;
+  gap:20px;
+  border:0
+}
+.feature-pair {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  flex:1
+}
+.feature-pair>span {
+  font-size:10px;
+  padding:7px 10px;
+  border-radius:4px;
+  border:1px solid var(--line);
+  color:var(--accent)
+}
+.team-page .member-info .button {
+  font-size:9px;
+  white-space:nowrap
+}
+.team-page .contact-section {
+  padding-top:45px;
+  border-top:1px solid var(--line);
+  gap:65px
+}
+.team-page .contact-intro {
+  padding-top:10px;
+  width:36%
+}
+.team-page .contact-intro h2 {
+  font-size:45px;
+  line-height:1.05
+}
+.team-page .contact-intro .contact-kicker {
+  font-size:16px;
+  color:var(--ink);
+  line-height:1.6;
+  margin-top:25px
+}
+.team-page #trip-form {
+  position:relative;
+  width:64%;
+  border-radius:12px;
+  padding:28px 30px;
+  background:var(--soft)
+}
+.form-pass-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px
+}
+.form-pass-header .eyebrow {
+  font-size:8px;
+  letter-spacing:1.7px;
+  margin:0
+}
+.form-ticket {
+  font-size:10px;
+  color:var(--muted);
+  font-family:monospace;
+  letter-spacing:1px;
+  border:1px solid var(--line);
+  padding:6px 10px
+}
+.form-route {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:1px;
+  padding:25px 0;
+  margin-bottom:25px;
+  border-bottom:1px dashed var(--line);
+  color:var(--muted)
+}
+.route-dashes {
+  flex:1;
+  border-top:1px dashed var(--line);
+  height:1px;
+  position:relative
+}
+.route-dashes::before,.route-dashes::after {
+  content:'';
+  position:absolute;
+  top:-4px;
+  width:7px;
+  height:7px;
+  border:1px solid var(--accent);
+  border-radius:50%;
+  background:var(--soft)
+}
+.route-dashes::before {
+  left:0
+}
+.route-dashes::after {
+  right:0;
+  background:var(--accent)
+}
+.team-page .field label {
+  font-size:11px;
+  display:flex;
+  align-items:center;
+  gap:8px
+}
+.team-page .field label>span {
+  font-size:8px;
+  color:var(--accent);
+  border:1px solid var(--line);
+  border-radius:50%;
+  width:20px;
+  height:20px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center
+}
+.team-page .field input,.team-page .field textarea {
+  transition:border-color .2s,box-shadow .2s
+}
+.team-page .field input:focus,.team-page .field textarea:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px #a6c96a10
+}
+.team-page textarea::placeholder {
+  font-size:11px;
+  color:var(--muted);
+  opacity:.65
+}
+.team-page #trip-form .button {
+  width:100%;
+  justify-content:space-between
+}
+.team-page .form-status.success {
+  padding:15px;
+  border:1px solid var(--line);
+  border-left:3px solid var(--accent);
+  border-radius:5px
+}
+.light-theme .kit-illustration {
+  background:#172d23;
+  border-radius:14px
+}
+.light-theme .team-page .member summary:hover {
+  background:#d8e6cf
+}
+.light-theme .notebook.editorial>figure {
+  box-shadow:0 12px 24px #233c2515
+}
+@media(min-width:768px) and (max-width:1023px) {
+  .day-section:has(.day-pass) {
+    gap:30px
+  }
+  .day-section .day-pass {
+    width:35%
+  }
+  .experiences-page .timeline {
+    width:65%
+  }
+  .day-pass-visual {
+    height:200px
+  }
+  .day-pass-copy {
+    padding:19px
+  }
+  .day-pass-copy .large-number {
+    font-size:75px;
+    margin-right:10px
+  }
+  .day-pass-copy h2 {
+    font-size:23px
+  }
+  .timeline .moment {
+    gap:14px;
+    flex-wrap:wrap
+  }
+  .timeline .moment>div {
+    width:calc(100% - 54px);
+    flex:auto
+  }
+  .moment-image {
+    margin-left:54px;
+    width:calc(100% - 54px);
+    height:140px;
+    transform:none!important
+  }
+  .notebook .editorial-title h2 {
+    font-size:34px
+  }
+  .notebook .notebook-story {
+    font-size:12px
+  }
+  .notebook.editorial>figure>img {
+    height:285px
+  }
+  .photo-stamp {
+    width:65px;
+    height:65px;
+    font-size:8px;
+    right:-12px
+  }
+  .notebook blockquote {
+    font-size:25px
+  }
+  .team-page .member-info {
+    padding-left:126px;
+    flex-wrap:wrap
+  }
+  .team-page .contact-section {
+    gap:30px
+  }
+  .team-page .contact-intro h2 {
+    font-size:34px
+  }
+  .team-page #trip-form {
+    padding:24px
+  }
+  .team-page .form-row {
+    flex-direction:column;
+    gap:0
+  }
+  .field-page .faq {
+    gap:30px
+  }
+}
+@media(max-width:767px) {
+  .experiences-page .page-heading,.field-page .page-heading,.team-page .page-heading {
+    padding-bottom:30px
+  }
+  .day-section:has(.day-pass) {
+    gap:30px
+  }
+  .day-section .day-pass {
+    width:100%;
+    position:static
+  }
+  .pass-top {
+    padding:14px 18px
+  }
+  .day-pass-visual {
+    height:190px
+  }
+  .day-pass-label {
+    font-size:28px
+  }
+  .day-pass-copy {
+    padding:20px
+  }
+  .day-pass-copy .large-number {
+    font-size:83px
+  }
+  .day-pass-copy h2 {
+    font-size:28px;
+    display:block
+  }
+  .day-section .day-pass-copy>p {
+    padding-top:18px
+  }
+  .experiences-page .timeline {
+    width:100%
+  }
+  .timeline .moment {
+    flex-wrap:wrap;
+    gap:13px;
+    min-height:0;
+    padding:24px 0
+  }
+  .timeline .moment time {
+    flex-basis:38px
+  }
+  .timeline .moment>div {
+    width:calc(100% - 51px);
+    flex:auto
+  }
+  .timeline .moment h3 {
+    font-size:23px
+  }
+  .timeline .moment p {
+    font-size:12px
+  }
+  .moment-image {
+    width:calc(100% - 51px);
+    margin-left:51px;
+    height:150px;
+    transform:none!important
+  }
+  .moment-number {
+    font-size:72px;
+    top:15px;
+    bottom:auto
+  }
+  .experiences-page .packing {
+    padding:35px 0
+  }
+  .experiences-page .packing-inner {
+    gap:25px
+  }
+  .experiences-page .packing-inner>div:first-child,.experiences-page .packing-tools {
+    width:100%
+  }
+  .packing h2 {
+    font-size:33px
+  }
+  .kit-illustration {
+    max-width:210px;
+    margin:20px auto 0
+  }
+  .experiences-page .packing-tools fieldset {
+    padding:18px 14px
+  }
+  .experiences-page fieldset label {
+    font-size:11px;
+    padding:12px
+  }
+  .experiences-page .pack-tabs label {
+    font-size:9px;
+    padding:12px 7px
+  }
+  .notebook.editorial {
+    padding:25px 20px 0;
+    gap:27px;
+    margin-bottom:38px
+  }
+  .notebook .editorial-title {
+    display:flex;
+    flex-direction:column;
+    gap:24px
+  }
+  .notebook-index {
+    width:100%;
+    flex-direction:row;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px
+  }
+  .notebook-index .eyebrow {
+    font-size:7px;
+    max-width:100px
+  }
+  .issue-number {
+    font-size:36px;
+    text-align:right
+  }
+  .issue-number>span {
+    font-size:6px;
+    margin-top:7px
+  }
+  .notebook .editorial-title h2 {
+    width:100%;
+    font-size:33px
+  }
+  .notebook.editorial>figure {
+    width:calc(100% - 12px);
+    margin:0 6px 5px;
+    padding:9px 9px 12px
+  }
+  .notebook.editorial>figure>img {
+    height:230px
+  }
+  .notebook figcaption {
+    font-size:6px
+  }
+  .photo-stamp {
+    width:69px;
+    height:69px;
+    font-size:8px;
+    right:-12px;
+    bottom:30px
+  }
+  .notebook .notebook-story {
+    width:100%;
+    font-size:13px
+  }
+  .notebook blockquote {
+    font-size:27px
+  }
+  .journal-takeaways {
+    width:calc(100% + 40px);
+    margin:0 -20px;
+    padding:24px 20px;
+    flex-direction:column;
+    gap:20px
+  }
+  .journal-takeaways p {
+    font-size:12px
+  }
+  .field-page .faq {
+    gap:25px;
+    margin-bottom:40px
+  }
+  .field-page .faq h2 {
+    font-size:32px
+  }
+  .faq-compass {
+    display:none
+  }
+  .field-page .faq-list {
+    padding:0 16px
+  }
+  .field-page .faq summary {
+    gap:12px
+  }
+  .faq-question {
+    font-size:12px
+  }
+  .field-page .faq details p {
+    padding-left:28px;
+    font-size:12px
+  }
+  .team-page .team {
+    padding-bottom:35px
+  }
+  .team-page .team .section-top h2 {
+    font-size:32px
+  }
+  .team-page .member summary,.team-page .member summary:hover {
+    padding:17px 14px;
+    gap:12px
+  }
+  .team-page .member summary>.member-id {
+    display:none
+  }
+  .member-avatar {
+    width:49px;
+    height:49px;
+    border-radius:9px
+  }
+  .member-name {
+    font-size:18px;
+    letter-spacing:-.4px
+  }
+  .member-role {
+    font-size:9px;
+    line-height:1.4
+  }
+  .member-feature-count {
+    display:none
+  }
+  .team-page .member-plus {
+    font-size:23px!important
+  }
+  .team-page .member-info {
+    padding:0 16px 20px 75px;
+    gap:16px;
+    flex-direction:column;
+    align-items:flex-start
+  }
+  .feature-pair {
+    flex-direction:column;
+    gap:6px
+  }
+  .feature-pair>span {
+    font-size:9px;
+    padding:5px 7px
+  }
+  .team-page .member-info .button {
+    padding:9px 12px;
+    font-size:8px;
+    gap:18px
+  }
+  .team-page .contact-section {
+    gap:28px;
+    padding-top:30px
+  }
+  .team-page .contact-intro,.team-page #trip-form {
+    width:100%
+  }
+  .team-page .contact-intro {
+    position:static;
+    padding-top:0
+  }
+  .team-page .contact-intro h2 {
+    font-size:36px
+  }
+  .team-page .contact-intro .contact-kicker {
+    font-size:15px;
+    margin-top:20px
+  }
+  .team-page #trip-form {
+    padding:22px 18px
+  }
+  .form-ticket {
+    font-size:9px;
+    padding:5px 7px
+  }
+  .form-pass-header .eyebrow {
+    font-size:7px;
+    letter-spacing:1px
+  }
+  .form-route {
+    font-size:7px;
+    padding:21px 0;
+    margin-bottom:22px
+  }
+  .team-page .field label {
+    font-size:11px
+  }
+  .team-page #trip-form .button {
+    font-size:11px
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .day-pass-visual img,.moment-image,.member-avatar,.faq-compass i {
+    transition:none!important;
+    transform:none!important
+  }
+}

@@ -1,0 +1,15 @@
+/* Final assessment: theme-aware scenery, accessible status and server forms. */
+body { color-scheme: dark; }
+body.light-theme { color-scheme: light; }
+.hero-scenes .scene { filter: brightness(.47) saturate(.78); transition: opacity 1s, transform 7s, filter .6s; }
+body.light-theme .hero-scenes .scene { filter: brightness(1) saturate(1); }
+.hero-shade { background: linear-gradient(90deg, #04110ee8, #04110e50 65%), linear-gradient(0deg, #101916, transparent 42%); transition: background .6s; }
+.light-theme .hero-shade { background: linear-gradient(90deg, #0c241da8, #0c241d18 75%), linear-gradient(0deg, #193b3333, transparent 45%); }
+.error-text { color: #ffb4a5 !important; }
+.light-theme .error-text { color: #9a291d !important; }
+button:disabled { cursor: wait; opacity: .55; transform: none !important; }
+.catalogue-load-actions { margin: 0 0 20px; }
+.catalogue-load-actions button { min-height: 44px; font-size: 14px; }
+.form-status { overflow-wrap: anywhere; }
+/* Keep the original site's typography, spacing and responsive breakpoints. */
+@media (prefers-reduced-motion: reduce) { .hero-scenes .scene, .hero-shade { transition: none; } }

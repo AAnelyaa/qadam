@@ -1,0 +1,50 @@
+{
+  "assets/photos/charyn.jpg": {
+    "author": "Dmitry Savelyev",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:CharynCanyon.jpg",
+    "licenseUrl": ""
+  },
+  "assets/photos/kolsai.jpg": {
+    "author": "Нұрлан Рахымжанов at Kazakh Wikipedia",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kolsay_Lake.jpeg",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "assets/photos/almaty.jpg": {
+    "author": "Dauren Nabijan",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Almaty_city_skyline.jpg",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "assets/photos/kaindy.jpg": {
+    "author": "Jonas Satkauskas",
+    "license": "Attribution",
+    "source": "https://commons.wikimedia.org/wiki/File:Kaindy_lake_south-east_Kazakhstan.jpg",
+    "licenseUrl": ""
+  },
+  "assets/photos/altyn-emel.jpg": {
+    "author": "Astrobond",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chalk_Mountains._Aktau_Mountains._Altyn-Emel_National_Park._Kazakhstan,_April_2025_07.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "assets/photos/burabay.jpg": {
+    "author": "Yelena Shander",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D1%80%D0%BE%D0%B2%D0%BE%D0%B5_%D0%B2%D0%B8%D0%B4_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "assets/photos/turkistan.jpg": {
+    "author": "Petar Milošević",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Turkistan.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "assets/photos/ile-alatau.jpg": {
+    "author": "Danatleg122",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ile_Alatau_Mountains,_Kazakhstan.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  }
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Destination desk | QADAM</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="final.css"><link rel="stylesheet" href="admin.css"><script src="js/common.js" defer></script><script src="js/api.js" defer></script><script src="js/admin.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a><header class="header">
+<div class="shell nav-wrap">
+<a class="brand" href="index.html" aria-label="Qadam home">
+<span class="mark">q.</span> QADAM<span class="brand-sub">STEP OUT. FEEL MORE.</span>
+</a>
+<div class="header-tools">
+<a class="saved-link" href="destinations.html#explore">Saved <span id="saved-count" aria-live="polite">0</span>
+</a>
+<button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">Light mode</button>
+<button class="burger js-burger" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation">
+<span aria-hidden="true">☰</span>
+</button>
+</div>
+<nav id="main-nav" aria-label="Main navigation">
+<a href="index.html">Home</a>
+<a href="destinations.html">Destinations</a>
+<a href="experiences.html">Experiences</a>
+<a href="journal.html">Field notes</a>
+<a href="about.html">Our team</a>
+</nav>
+</div>
+</header><main id="main" class="admin-main shell">
+<div class="admin-heading"><div><p class="eyebrow">QADAM / LOCAL WORKSPACE</p><h1>Destination desk.</h1><p>Review travel enquiries and maintain the destination catalogue.</p></div><button class="theme-toggle" id="refresh-admin" type="button">Refresh data</button></div>
+<p class="admin-notice">Local coursework administration. No login is required by the assessment. This page is not linked from public navigation; do not expose it publicly with real visitor information.</p>
+<section class="admin-panel" aria-labelledby="requests-title"><div class="admin-section-heading"><h2 id="requests-title">Travel requests</h2><span id="request-count"></span></div><p id="requests-status" role="status"></p><div id="request-list" class="request-list"></div></section>
+<div class="admin-columns">
+<section class="admin-panel" aria-labelledby="add-title"><h2 id="add-title">Add a destination</h2><p>Use a real destination name and select a credited local photo.</p><form id="destination-form" novalidate>
+<div class="field"><label for="admin-name">Destination name *</label><input id="admin-name" name="name" maxlength="100" required aria-describedby="admin-name-error"><span class="field-error" id="admin-name-error"></span></div>
+<div class="field"><label for="admin-category">Landscape *</label><select id="admin-category" name="category" required aria-describedby="admin-category-error"><option value="">Choose a landscape</option><option value="city">City</option><option value="water">Lakes &amp; water</option><option value="mountain">Mountains</option><option value="canyon">Canyons &amp; desert</option></select><span class="field-error" id="admin-category-error"></span></div>
+<div class="field"><label for="admin-image">Photo *</label><select id="admin-image" name="image" required aria-describedby="admin-image-error"><option value="">Choose a matching photograph</option><option value="assets/photos/charyn.jpg">Charyn Canyon</option><option value="assets/photos/kolsai.jpg">Kolsai Lakes</option><option value="assets/photos/almaty.jpg">Almaty / Kok Tobe view</option><option value="assets/photos/kaindy.jpg">Kaindy Lake</option><option value="assets/photos/altyn-emel.jpg">Altyn-Emel / Aktau Mountains</option><option value="assets/photos/burabay.jpg">Burabay</option><option value="assets/photos/turkistan.jpg">Turkistan</option><option value="assets/photos/ile-alatau.jpg">Ile-Alatau</option></select><span class="field-error" id="admin-image-error"></span></div>
+<div class="field"><label for="admin-description">Description (10–1000 characters) *</label><textarea id="admin-description" name="description" rows="5" minlength="10" maxlength="1000" required aria-describedby="admin-description-error"></textarea><span class="field-error" id="admin-description-error"></span></div>
+<button class="button" id="save-destination" type="submit">Save destination</button><p id="admin-form-status" role="status"></p></form></section>
+<section class="admin-panel" aria-labelledby="manage-title"><div class="admin-section-heading"><h2 id="manage-title">Manage destinations</h2><span id="destination-count"></span></div><p id="admin-cards-status" role="status"></p><div id="admin-card-list" class="admin-card-list"></div></section>
+</div></main><footer>
+<div class="shell footer-grid">
+<div>
+<a class="brand" href="index.html">QADAM ↗</a>
+<p>STEP OUT. FEEL MORE.<br>A student guide to Kazakhstan.</p>
+</div>
+<div>
+<h2>Explore</h2>
+<a href="index.html">Home</a>
+<a href="destinations.html">Destinations</a>
+<a href="experiences.html">Experiences</a>
+<a href="journal.html">Field notes</a>
+<a href="about.html">Our team</a>
+</div>
+<div>
+<h2>Say hello</h2>
+<a href="mailto:hello@qadam.example">hello@qadam.example</a>
+<p>Almaty, Kazakhstan<br>Demo contact — student project</p>
+</div>
+<div>
+<h2>Stay curious</h2>
+<a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+<a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+<p>Social platform links;<br>no official QADAM accounts.</p>
+</div>
+</div>
+<div class="shell footer-bottom">
+<span>© 2026 QADAM. Educational project.</span>
+<span>5 EXPLORERS / ONE DIRECTION</span>
+</div>
+</footer></body></html>
