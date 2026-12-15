@@ -9,7 +9,7 @@ Prerequisites: Node.js 20 or newer with npm, PostgreSQL running, and your own Po
 
 1. Extract the project, then open the folder containing `package.json` in VS Code.
 2. In pgAdmin, connect to your local PostgreSQL server. Right-click **Databases → Create → Database**, enter `qadam`, and save. Alternatively run `CREATE DATABASE qadam;` from a connection to the `postgres` database, outside a transaction.
-3. Copy `.env.example` to `.env` in the project root. Turn on file extensions in Explorer so the name does not become `.env.txt`. Set `PGUSER` and `PGPASSWORD` to your own local credentials. Keep `PGDATABASE=qadam`, `PGHOST=localhost`, `PGPORT=5432`, `PORT=3000`. Never commit `.env` or post a password in chat.
+3. Copy `.env.example` to `.env` in the project root. Turn on file extensions in Explorer so the name does not become `.env.txt`. Set `PGUSER` and `PGPASSWORD` to your own local credentials. Keep `PGDATABASE=qadam`, `PGHOST=localhost`, PGPORT=5433` on our demonstration laptop (use your own PostgreSQL port on another computer), `PORT=3000`. Never commit `.env` or post a password in chat.
 4. In a terminal in this folder run:
 
 ```sh
