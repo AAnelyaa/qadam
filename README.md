@@ -95,13 +95,13 @@ No separate teacher feedback was provided; these are verified implementation cha
 
 ## Five-person responsibility / pitch plan
 
-| Member | Main responsibility | Files / demonstration |
+| Team member | Responsibility | Main files |
 |---|---|---|
-| 1 | Retained navigation + modal; theme correction | common.js, destinations.js modal, final.css; Escape and focus; light/dark mountains |
-| 2 | Catalogue fetch and admin catalogue actions | destinations.js, admin.js; add, refresh and delete a temporary direction |
-| 3 | PostgreSQL structure and seed | schema.sql, seed.sql, db.js, init-db.js; show both tables and 10 seeds |
-| 4 | Browser/server form validation and persisted enquiries | about.js, validation.js; invalid input then real submit, admin request and restart |
-| 5 | Express API, status codes, setup and QA | app.js, index.js, tests/, README; parameterised queries and API errors |
+| Argynbek Anel | Burger Menu, Modal Window and Light/Dark mountain background | public/js/common.js, public/js/destinations.js, public/final.css |
+| Yessimzhan Meruyert | Catalogue, Fetch API, Loading/Error, search, filtering and sorting | public/js/destinations.js, public/js/api.js |
+| Salim Amina | PostgreSQL tables, seed data and database initialisation | database/schema.sql, database/seed.sql, server/db.js, scripts/init-db.js |
+| Kuralova Gulaiym | Travel request form, browser/server validation and character counter | public/js/about.js, server/validation.js, server/app.js |
+| Surat Nurzat | Express API and admin: viewing requests, adding and deleting destinations | server/index.js, server/app.js, public/admin.html, public/js/admin.js |
 
 This is a proposed final division, not a claim that someone authored commits they did not make. Each member should understand their code, make actual contributions under their own account when required, and speak in the pitch. Read DEFENSE_KZ.md for the exact five-minute sequence.
 
