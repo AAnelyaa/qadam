@@ -2,8 +2,7 @@
 
 A Kazakhstan travel guide continued from the same Midterm 2 project. The five public pages retain their design, photos, navigation, slider, modal, search, filters, sorting, favourites, theme, FAQ and form counter. The Final adds an Express server, PostgreSQL persistence, five API routes and a separate local admin page.
 
-**Submission note:** the assessment PDF allows 1–4 students. This team reports five members. Confirm the five-person arrangement with the instructor; the code cannot resolve this requirement. Actual names and teacher feedback were not supplied. Replace Member 1–5 with your real names and agree on the responsibilities below.
-
+**Team size:** Our team has five members. The assessment specifies 1–4 students, so the five-member arrangement needs confirmation from the instructor.
 ## Run locally (Windows / macOS / Linux)
 
 Prerequisites: Node.js 20 or newer with npm, PostgreSQL running, and your own PostgreSQL username/password. PostgreSQL 17 is a suitable version. This is a Node application: do not open HTML by double-clicking or use Live Server.
